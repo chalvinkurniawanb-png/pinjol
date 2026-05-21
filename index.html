@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anabul Peliharaan</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #ffe4ec, #fff8cc);
+}
+
+header p {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 18px;
+    color: #6a0dad;
+    font-weight: bold;
+    margin-top: 5px;
+    text-shadow: 1px 1px #ffd1dc;
+}
+
+/* HEADER */
+header {
+    background-color: #fff7cc; /* kuning pastel lembut */
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    color: #ff69b4;
+    margin: 0;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 42px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #ffd1dc;
+}
+
+/* ADMIN INFO */
+.admin-info {
+    text-align: center;
+    background-color:  #fff7cc; /* kuning pastel lembut */
+    padding: 15px;
+    font-weight: bold;
+}
+
+.admin-info p {
+    margin: 5px 0;
+}
+
+.admin-info a {
+    text-decoration: none;
+}
+
+/* CONTAINER PRODUK */
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 per baris */
+    gap: 20px;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* Membuat rasio 1:1 */
+    object-fit: cover;     /* Supaya gambar tetap proporsional */
+    border-radius: 10px;
+}
+
+
+.card h3 {
+    color: #ff69b4;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.card-buttons .btn {
+    flex: 1;
+}
+
+.price {
+    color: #6a0dad;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.btn {
+    background-color: #ffd966; /* kuning soft */
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: "Comic Sans MS", cursive; /* font lucu */
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: white; /* teks putih */
+}
+
+/* Warna normal */
+.btn-desc {
+    background-color: #ffb6c1; /* pink lembut */
+    color: white;
+}
+
+/* Saat disentuh mouse */
+.btn-desc:hover {
+    background-color: #ff69b4;
+}
+
+/* Saat ditekan (klik) */
+.btn-desc:active {
+    background-color: #ff1493; /* pink sexy 💖 */
+    transform: scale(0.95);
+}
+
+/* Tombol Keranjang normal */
+.btn-beli {
+    background-color: #ffd966; /* kuning soft */
+    color: white;
+}
+
+/* Saat mouse hover */
+.btn-beli:hover {
+    background-color: #ffcc00; /* kuning lebih tua */
+}
+
+/* Saat tombol ditekan (klik) */
+.btn-beli:active {
+    background-color: #e6b800; /* kuning tua sexy */
+    transform: scale(0.95);
+}
+
+/* MODAL DESKRIPSI */
+#modal-desc {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    z-index: 1002;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+    
+/* FOOTER */
+footer {
+    text-align: center;
+    background-color: #fff0f5;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+a {
+    color: pink;              /* warna teks pink */
+    font-family: 'Comic Sans MS', cursive;  /* ganti font */
+    font-size: 18px;          /* ukuran font */
+    text-decoration: none;    /* hilangkan garis bawah */
+}
+
+a:hover {
+    color: hotpink;           /* warna saat disentuh mouse */
+}
+
+/* --- KERANJANG MELAYANG (Warna Sama dengan Tombol Beli) --- */
+.cart-floating {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #ffd966; /* Kuning Pastel sesuai tombol Beli */
+    color: #000;         /* Teks hitam agar bersih */
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 217, 102, 0.5); /* Bayangan kuning lembut */
+    z-index: 1000;
+    font-weight: bold;
+    border: none;        /* Tanpa garis tepi agar terlihat soft */
+    transition: 0.3s;
+}
+
+.cart-floating:hover {
+    background: #ffcc00; /* Warna sedikit lebih tua saat disentuh */
+    transform: scale(1.05);
+}
+
+/* --- MODAL KERANJANG --- */
+#modal-cart {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 25px; /* Bulat menggemaskan */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1001;
+}
+
+/* OVERLAY (background gelap) */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+}
+
+/* --- TOMBOL HAPUS KUNING SOFT --- */
+.btn-hapus {
+    background: #fff9c4;
+    color: #8d6e63;
+    border: 1px solid #f0e68c;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#modal-desc {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: white;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    z-index: 2000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+#modal-desc.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Saat aktif */
+#modal-desc.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    background: #fff0f5;
+    padding: 8px 12px;
+    border-radius: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐾 Anabul 4U Life 🐾</h1>
+    <p style="color:#6a0dad; font-weight:bold;">Tempat Adopsi & Peliharaan Menggemaskan</p>
+</header>
+
+<div class="cart-floating" onclick="toggleCart()">
+    🛒 Keranjang (<span id="cart-count">0</span>)
+</div>
+
+<div class="overlay" id="overlay-cart" onclick="toggleCart()"></div>
+<div class="overlay" id="overlay-desc" onclick="closeDesc()"></div>
+
+<div id="modal-cart">
+    <h3 style="color: #ff69b4; text-align: center;">🛒 Pesanan Anabul</h3>
+    <div id="cart-items-list">
+        <p style="color: gray; text-align: center;">Keranjang kosong...</p>
+    </div>
+    <hr style="border: 1px solid #ffe4ec;">
+    <p><strong>Total: Rp <span id="cart-total">0</span></strong></p>
+    <button class="btn" style="width: 100%; background: #ff1493; color: white;" onclick="checkoutWA()">🚀 Kirim ke WhatsApp</button>
+    <button class="btn" style="width: 100%; margin-top: 10px; background: #eee; color: #555;" onclick="toggleCart()">Tutup</button>
+</div>
+
+<div id="modal-desc">
+    <h3 id="desc-title" style="color:#ff69b4;"></h3>
+    <p id="desc-text" style="font-size:14px;"></p>
+    <button class="btn" onclick="closeDesc()">Tutup</button>
+</div>
+
+<div class="admin-info">
+    <p>📞 Admin: 082189294815</p>
+    <a href="https://wa.me/6282189294815" target="_blank">
+        <button class="btn">Chat via WhatsApp</button>
+    </a>
+    <p>📍 Alamat: Jl. Pelita, Taman Makale, Tana Toraja</p>
+    <a href="jualboneka.html">Toko Boneka</a>
+    </div>
+
+<div class="container">
+
+    <div class="card">
+        <img src="kelincii.jpg">
+        <h3>Kelinci</h3>
+        <p class="price">Rp500.000</p>
+
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+       
+
+    <div class="card">
+        <img src="beruangg.jpg">
+        <h3>Beruang Kutub</h3>
+        <p class="price">Rp10.335.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="unicornn.jpg">
+        <h3>Unicorn</h3>
+        <p class="price">Rp680.000.000</p>
+
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="pandaa.jpg">
+        <h3>Panda</h3>
+        <p class="price">Rp160.000.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="kucingg.jpg">
+        <h3>Kucing Anggora</h3>
+        <p class="price">Rp5.000.000</p>
+       
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="bebekk.jpg">
+        <h3>Bebek</h3>
+        <p class="price">Rp125.000</p>
+
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="gajahh.jpg">
+        <h3>Anak Gajah</h3>
+        <p class="price">Rp800.000.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="sapii.jpg">
+        <h3>Baby Sapi Anggora</h3>
+        <p class="price">Rp145.000.000</p>
+      
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="koalaa.jpg">
+        <h3>Koala</h3>
+        <p class="price">Rp80.000.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="rusaa.jpg">
+        <h3>Rusa</h3>
+        <p class="price">Rp170.000.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="ayamm.jpg">
+        <h3>Ayam Anggora</h3>
+        <p class="price">Rp75.000</p>
+
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+    <div class="card">
+        <img src="babii.jpg">
+        <h3>Anak Babi</h3>
+        <p class="price">Rp4.500.000</p>
+        
+    <div class="card-buttons">
+        <button class="btn btn-desc">Deskripsi</button>
+        <button class="btn btn-beli">Keranjang</button>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    © 2026 Anabul Peliharaan | Putri Katindo
+</footer>
+
+<script>
+const deskripsiProduk = {
+    "Kelinci": "Kelinci lucu dan jinak, berbulu lembut dan sehat. Cocok untuk dijadikan hewan peliharaan keluarga atau anak-anak. Menyukai wortel dan sayuran hijau. Membawa keceriaan setiap hari dengan tingkahnya yang menggemaskan.",
+    "Beruang Kutub": "Anak beruang kutub sehat, lucu, dan ceria. Memiliki bulu putih lembut dan mata yang menggemaskan. Cocok untuk hewan koleksi eksotis atau edukasi konservasi (penanganan khusus diperlukan).",
+    "Unicorn": "Versi hewan fantasi ini bisa kita anggap sebagai hewan eksotis berwarna unik. Bersahabat, jinak, dan cocok untuk pecinta hewan langka. Memberikan nuansa magis di rumah.",
+    "Panda": "Anak panda sehat dan energik. Lucu, suka makan bambu, dan sangat menenangkan. Cocok untuk peliharaan edukatif di kebun binatang mini atau hiasan edukatif.",
+    "Kucing Anggora": "Kucing elegan berbulu panjang, lembut, dan menawan. Ramah, cerdas, dan mudah dilatih. Cocok untuk dijadikan hewan peliharaan di rumah yang nyaman.",
+    "Bebek": "Bebek sehat, aktif, dan ceria. Suka berenang dan bermain di air. Cocok untuk peliharaan halaman rumah atau edukasi anak-anak tentang hewan ternak.",
+    "Anak Gajah": "Anak gajah yang sehat, cerdas, dan penuh rasa ingin tahu. Sangat ramah dan bisa dilatih dengan bimbingan ahli. Memberikan pengalaman edukatif luar biasa bagi pemiliknya.",
+    "Baby Sapi Anggora": "Anak sapi unik berbulu tebal seperti wol, lucu, dan sehat. Aktif, ramah, dan mudah dirawat. Cocok untuk koleksi hewan ternak atau edukasi anak-anak.",
+    "Koala": "Anak koala sehat, lembut, dan santai. Pemakan daun eukaliptus, sangat lucu dan menenangkan. Cocok untuk peliharaan edukatif dan penggemar hewan eksotis.",
+    "Rusa": "Anak rusa sehat, anggun, dan jinak. Bisa bersahabat dengan manusia jika dirawat dengan baik. Cocok untuk koleksi hewan di kebun atau edukasi anak-anak.",
+    "Ayam Anggora": "Ayam berbulu lembut dan halus seperti kapas. Aktif, lucu, dan jinak. Memberikan keseruan di halaman rumah atau sebagai hewan peliharaan edukatif.",
+    "Anak Babi": "Anak babi sehat, pintar, dan lincah. Mudah berinteraksi dengan manusia, lucu, dan menggemaskan. Cocok untuk peliharaan keluarga atau edukasi anak-anak."
+};
+
+  const nomorWA = "6282189294815";
+let keranjang = [];
+
+// Fungsi Klik Beli
+const tombolBeli = document.querySelectorAll('.btn-beli');
+const tombolDesc = document.querySelectorAll('.btn-desc');
+
+// TOMBOL BELI
+tombolBeli.forEach(function(tombol) {
+    tombol.addEventListener('click', function() {
+        const card = tombol.parentElement.parentElement; // naik ke .card
+        const nama = card.querySelector('h3').innerText;
+        const hargaTeks = card.querySelector('.price').innerText;
+        const hargaAngka = parseInt(hargaTeks.replace(/[^0-9]/g, ''));
+
+        keranjang.push({ nama, harga: hargaAngka });
+        updateCartUI();
+        alert(nama + " masuk ke keranjang!");
+    });
+});
+
+// TOMBOL DESKRIPSI
+tombolDesc.forEach(function(tombol) {
+    tombol.addEventListener('click', function() {
+        const card = tombol.parentElement.parentElement; // naik ke .card
+        const nama = card.querySelector('h3').innerText;
+
+        document.getElementById("desc-title").innerText = nama;
+        document.getElementById("desc-text").innerText = deskripsiProduk[nama];
+
+        const modal = document.getElementById("modal-desc");
+        modal.style.display = "block";
+
+        setTimeout(() => {
+            modal.classList.add("active");
+        }, 10);
+
+        document.getElementById("overlay-desc").style.display = "block";
+    });
+});
+        
+function updateCartUI() {
+    document.getElementById('cart-count').innerText = keranjang.length;
+    const list = document.getElementById('cart-items-list');
+    const totalEl = document.getElementById('cart-total');
+    
+    if (keranjang.length === 0) {
+        list.innerHTML = '<p style="color: gray; text-align: center;">Keranjang kosong...</p>';
+        totalEl.innerText = "0";
+        return;
+    }
+
+    list.innerHTML = "";
+    let total = 0;
+    keranjang.forEach((item, index) => {
+        list.innerHTML += `
+            <div class="cart-item">
+                <span style="font-size: 13px;">${item.nama}</span>
+                <div>
+                    <span style="font-weight: bold; font-size: 13px;">Rp${item.harga.toLocaleString()}</span>
+                    <button class="btn-hapus" onclick="hapusItem(${index})">Hapus</button>
+                </div>
+            </div>`;
+        total += item.harga;
+    });
+    totalEl.innerText = total.toLocaleString();
+}
+
+function toggleCart() {
+    const modal = document.getElementById('modal-cart');
+    const overlay = document.getElementById('overlay-cart');
+    const isVisible = modal.style.display === 'block';
+    modal.style.display = isVisible ? 'none' : 'block';
+    overlay.style.display = isVisible ? 'none' : 'block';
+}
+
+function hapusItem(index) {
+    keranjang.splice(index, 1);
+    updateCartUI();
+}
+
+function checkoutWA() {
+    if (keranjang.length === 0) return alert("Keranjang masih kosong!");
+
+    let detailPesanan = keranjang.map(item => `- ${item.nama} (Rp${item.harga.toLocaleString()})`).join('%0A');
+    let totalHarga = keranjang.reduce((sum, item) => sum + item.harga, 0);
+    
+    const pesan = `Halo Admin, saya mau pesan Anabul:%0A${detailPesanan}%0A%0A*Total: Rp${totalHarga.toLocaleString()}*`;
+    window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+}
+
+function closeDesc() {
+    const modal = document.getElementById("modal-desc");
+    
+    modal.classList.remove("active");
+
+    setTimeout(() => {
+        modal.style.display = "none";
+    }, 200);
+
+    document.getElementById("overlay-desc").style.display = "none";
+}
+</script>
+
+</body>
+</html>
